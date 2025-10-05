@@ -1,0 +1,223 @@
+/* ===============================
+   App Container
+   =============================== */
+.app-container {
+  display: flex;
+  flex-direction: column; /* stack on mobile */
+  width: 100vw;           /* full viewport width */
+  height: 100vh;          /* full viewport height */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Desktop layout */
+@media screen and (min-width: 768px) {
+  .app-container {
+    flex-direction: row; /* side by side on tablet/desktop */
+  }
+}
+
+/* ===============================
+   Background
+   =============================== */
+.background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #0f0c1d, #1a0b2e, #0a0612);
+  z-index: 0;
+}
+
+/* Animated Orbs */
+.orb {
+  position: absolute;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  filter: blur(3rem);
+  animation: pulse 3s infinite alternate;
+}
+
+.orb.purple { top: 5rem; left: 5rem; background-color: rgba(139, 92, 246, 0.2); }
+.orb.blue { bottom: 5rem; right: 5rem; background-color: rgba(59, 130, 246, 0.2); animation-delay: 1s; }
+.orb.pink { top: 50%; left: 50%; background-color: rgba(236, 72, 153, 0.1); animation-delay: 2s; }
+
+@keyframes pulse { 0% { opacity:0.2 } 50% { opacity:0.8 } 100% { opacity:0.2 } }
+
+/* Floating Particles */
+.particle {
+  position: absolute;
+  width: 0.25rem;
+  height: 0.25rem;
+  border-radius: 50%;
+  background: white;
+}
+
+/* Grid overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: 
+    linear-gradient(rgba(139,92,246,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.3) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ===============================
+   Left Panel (Controls)
+   =============================== */
+.left-panel {
+  flex: 0 0 100%; /* full width on mobile */
+  max-width: 450px;
+  padding: 2rem;
+  backdrop-filter: blur(1rem);
+  background: rgba(0,0,0,0.4);
+  border-right: 1px solid rgba(139,92,246,0.2);
+  overflow-y: auto;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 768px) {
+  .left-panel {
+    flex: 0 0 400px; /* fixed width on desktop */
+  }
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(to bottom right, #8b5cf6, #ec4899);
+  box-shadow: 0 10px 30px rgba(139,92,246,0.5);
+  font-size: 1.5rem;
+}
+
+/* Controls */
+.controls .control-item { margin-bottom: 1.25rem; }
+
+.controls label { 
+  font-weight: bold; 
+  color: #a78bfa; 
+  display:block; 
+  margin-bottom:0.5rem; 
+}
+
+.controls input, .controls select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 1rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(139,92,246,0.3);
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Process Button */
+.process-btn {
+  width: 100%;
+  padding: 1rem;
+  font-weight: bold;
+  font-size: 1rem;
+  border-radius: 1rem;
+  background: linear-gradient(to right, #8b5cf6, #ec4899, #3b82f6);
+  color: white;
+  cursor: pointer;
+  transition: 0.2s all;
+}
+
+.process-btn.disabled { 
+  background: #333; 
+  cursor: not-allowed; 
+}
+
+/* Mission Log */
+.mission-log { margin-top: 2rem; }
+.mission-log h3 { color: #a78bfa; font-weight: bold; margin-bottom: 1rem; }
+.empty-log { 
+  background: rgba(255,255,255,0.05); 
+  padding:1rem; 
+  text-align:center; 
+  color: #999; 
+  border-radius: 1rem; 
+  border:1px dashed rgba(139,92,246,0.3);
+}
+.log-item { 
+  padding:0.5rem; 
+  margin-bottom:0.5rem; 
+  background: rgba(139,92,246,0.1); 
+  border-radius:0.75rem; 
+  color:white; 
+}
+
+/* ===============================
+   Right Panel (3D Canvas)
+   =============================== */
+.right-panel {
+  flex: 1 1 auto; /* fill remaining space */
+  width: 100%;    /* full width on mobile */
+  height: 50vh;   /* half height on mobile */
+  position: relative;
+}
+
+@media screen and (min-width: 768px) {
+  .right-panel { height: 100%; } /* full height on desktop */
+}
+
+.canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ===============================
+   Recommendation Card
+   =============================== */
+.recommendation-card {
+  position: absolute; 
+  top:50%; 
+  left:50%; 
+  transform: translate(-50%,-50%);
+  width: 90%; 
+  max-width: 30rem; 
+  background: rgba(0,0,0,0.9); 
+  padding:2rem; 
+  border-radius:2rem;
+  border: 2px solid rgba(139,92,246,0.5); 
+  box-shadow: 0 0 80px rgba(139,92,246,0.4); 
+  color:white;
+  z-index: 50; 
+  text-align:center;
+}
+
+.recommendation-card button {
+  margin-top: 1rem; 
+  padding: 0.75rem 1rem; 
+  border:none; 
+  border-radius:1rem; 
+  background: linear-gradient(to right, #8b5cf6, #ec4899); 
+  color:white; 
+  cursor:pointer;
+}
+
+/* ===============================
+   Font & Layout scaling for desktop
+   =============================== */
+@media screen and (min-width: 1024px) {
+  .header h1 { font-size: 2rem; }
+  .controls label { font-size: 0.9rem; }
+  .controls input, .controls select { padding: 1rem; }
+}
